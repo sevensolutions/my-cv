@@ -43,6 +43,12 @@ export const experience: ExperienceItem[] = [
     description: 'Responsible for the architecture and design of the BORA framework, and advising projects on architectural decisions.',
   },
   {
+    date: '2021 - 2023',
+    title: 'Software Developer (R&D)',
+    place: 'Boom Software AG',
+    description: 'Responsible for the architecture and design of the BORA framework, and advising projects on architectural decisions.',
+  },
+  {
     date: '2020 - 2021',
     title: 'Technical Lead - Boom Rail Solutions',
     place: 'Boom Software AG',
