@@ -137,6 +137,27 @@ export const knowledge = [
   'GIT and TFVC Version Control',
 ]
 
+export const aiUsage = {
+  tools: [
+    { name: 'Claude Code', icon: 'lucide:terminal' },
+    { name: 'GitHub Copilot', icon: 'lucide:github' },
+  ],
+  intro:
+    'AI is part of my daily work, but as a tool, not a replacement for thinking. I decide what gets built and how it fits together. AI helps me get there faster, and nothing ends up in a commit that I have not read and understood.',
+  goodFit: [
+    'Boilerplate and repetitive refactorings',
+    'Finding my way around unfamiliar code and APIs',
+    'Debugging memory dumps for leaks',
+    'Implementing a first draft of a feature',
+    'Finding and fixing bugs',
+  ],
+  handsOn: [
+    'Architecture and design decisions',
+    'Security- and performance-critical code',
+    'Reviewing everything before it gets merged',
+  ],
+}
+
 export type ProjectCategory = 'webApp' | 'mobileApp' | 'website' | 'electronics' | 'openSource'
 
 export const categoryLabels: Record<ProjectCategory, string> = {

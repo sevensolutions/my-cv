@@ -37,6 +37,7 @@ export default defineNuxtConfig({
         'lucide:circle-off',
         'lucide:code',
         'lucide:layers',
+        'lucide:terminal',
       ],
     },
   },
