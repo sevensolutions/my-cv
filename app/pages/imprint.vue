@@ -12,7 +12,7 @@
         <h2>Informationen und Offenlegung gemäß §5 (1) ECG, § 25 MedienG, § 63 GewO und § 14 UGB</h2>
 
         <p>
-          <strong>Webseitenbetreiber:</strong> Daniel Peinhopf<br />
+          <strong>Webseitenbetreiber:</strong> Ing. Daniel Peinhopf<br />
           <strong>Email:</strong> <a href="mailto:contact@danielpeinhopf.com">contact@danielpeinhopf.com</a>
         </p>
 

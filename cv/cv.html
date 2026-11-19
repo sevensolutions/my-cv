@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daniel Peinhopf – CV</title>
+<style>
+  @font-face { font-family: Inter; font-weight: 400; src: url(../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2); }
+  @font-face { font-family: Inter; font-weight: 500; src: url(../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2); }
+  @font-face { font-family: Inter; font-weight: 600; src: url(../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2); }
+  @font-face { font-family: Inter; font-weight: 700; src: url(../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2); }
+
+  :root {
+    --accent-50: #f0f9ff; --accent-100: #e0f2fe; --accent-200: #bae6fd; --accent-400: #4fbdf0;
+    --accent-500: #2ea5db; --accent-600: #1c86ba; --accent-700: #1b6b95;
+    --warm-300: #f6c4ae;
+    --ink-100: #eceded; --ink-200: #d8d9dd; --ink-400: #8b8d98; --ink-500: #6b6d78;
+    --ink-600: #52545e; --ink-700: #3d3f47; --ink-800: #26272c; --ink-900: #18191c;
+    --side-w: 64mm;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: Inter, sans-serif; color: var(--ink-700); font-size: 8.8pt; line-height: 1.42;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-columns: var(--side-w) 1fr;
+    page-break-after: always; overflow: hidden; position: relative; }
+  .page:last-child { page-break-after: auto; }
+
+  /* Sidebar */
+  aside { background: var(--accent-50); padding: 14mm 7mm 12mm 8mm; border-right: 1px solid var(--accent-100); }
+  .photo { width: 34mm; height: 34mm; border-radius: 50%; margin: 0 auto 6mm;
+    background: url(../public/images/ProfilePicture2.jpg) no-repeat;
+    background-size: 343% auto; background-position: 32% 21%;
+    box-shadow: 0 0 0 1.2mm #fff, 0 0 0 1.6mm var(--accent-200); }
+  aside h3 { font-size: 7.4pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent-700); margin: 6mm 0 2.4mm; padding-bottom: 1.2mm; border-bottom: 1px solid var(--accent-200); }
+  aside h3:first-of-type { margin-top: 0; }
+  .contact li { list-style: none; display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.6mm; font-size: 8.2pt; color: var(--ink-700); }
+  .contact svg { width: 3.4mm; height: 3.4mm; flex: none; stroke: var(--accent-600); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 3mm; }
+  .facts .k { font-size: 7pt; color: var(--ink-500); }
+  .facts .v { font-weight: 600; color: var(--ink-900); font-size: 8.4pt; }
+
+  .bar { margin-bottom: 2mm; }
+  .bar .row { display: flex; justify-content: space-between; font-size: 8.1pt; color: var(--ink-800); margin-bottom: .7mm; }
+  .bar .row span:last-child { color: var(--ink-400); font-size: 7.2pt; }
+  .bar .track { height: 1.3mm; border-radius: 1mm; background: var(--accent-100); overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 1mm; background: linear-gradient(90deg, var(--accent-400), var(--accent-600)); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+  .tag { font-size: 7.3pt; padding: .6mm 2mm; border-radius: 3mm; background: #fff; border: 1px solid var(--accent-200); color: var(--ink-700); }
+
+  /* Main */
+  main { padding: 13mm 12mm 12mm 10mm; }
+  .head h1 { font-size: 25pt; font-weight: 700; letter-spacing: -.02em; color: var(--ink-900); line-height: 1.05; }
+  .head .role { margin-top: 1.6mm; font-size: 11pt; font-weight: 600; color: var(--accent-600); }
+  .head .roles { margin-top: 1mm; font-size: 8.2pt; color: var(--ink-500); }
+  .head .rule { margin-top: 4.5mm; height: 1mm; width: 18mm; border-radius: 1mm; background: linear-gradient(90deg, var(--accent-500), var(--warm-300)); }
+
+  main h2 { display: flex; align-items: center; gap: 2.5mm; font-size: 10.5pt; font-weight: 700; color: var(--ink-900);
+    margin: 5.5mm 0 3mm; }
+  main h2::after { content: ""; flex: 1; height: 1px; background: var(--ink-100); }
+  main h2 svg { width: 4.2mm; height: 4.2mm; stroke: var(--accent-600); }
+  .profile p { margin-bottom: 1.6mm; color: var(--ink-600); }
+  .profile strong { color: var(--ink-900); font-weight: 600; }
+
+  .timeline { position: relative; padding-left: 5mm; }
+  .timeline::before { content: ""; position: absolute; left: 1mm; top: 1.5mm; bottom: 1.5mm; width: 1px; background: var(--accent-200); }
+  .item { position: relative; margin-bottom: 2.6mm; break-inside: avoid; }
+  .item::before { content: ""; position: absolute; left: -5.05mm; top: 1.15mm; width: 2.2mm; height: 2.2mm; border-radius: 50%;
+    background: #fff; border: 1.5px solid var(--accent-500); }
+  .item.current::before { background: var(--accent-500); }
+  .item .top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .item .title { font-weight: 600; color: var(--ink-900); font-size: 9.3pt; }
+  .item .date { flex: none; font-size: 7.6pt; font-weight: 600; color: var(--accent-700); background: var(--accent-50);
+    border: 1px solid var(--accent-100); border-radius: 3mm; padding: .2mm 2mm; }
+  .item .place { font-size: 8.2pt; color: var(--ink-500); margin-top: .2mm; }
+  .item .desc { margin-top: .5mm; color: var(--ink-600); }
+  .item .link { color: var(--accent-600); font-size: 8pt; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .project { border: 1px solid var(--ink-100); border-radius: 2.5mm; padding: 3mm 3.4mm; break-inside: avoid; }
+  .project .cat { font-size: 6.8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-600); }
+  .project .name { font-weight: 600; color: var(--ink-900); font-size: 9.2pt; margin: .5mm 0 1mm; }
+  .project p { color: var(--ink-600); font-size: 8.2pt; }
+  .project .link { margin-top: 1.2mm; font-size: 7.6pt; color: var(--accent-600); }
+
+  .ai { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 2.5mm; }
+  .ai .box { border-radius: 2.5mm; padding: 3mm 3.4mm; background: var(--accent-50); border: 1px solid var(--accent-100); }
+  .ai .box.hands { background: #fdf6f2; border-color: #fbe4d8; }
+  .ai h4 { font-size: 8.4pt; font-weight: 600; color: var(--ink-900); margin-bottom: 1.2mm; }
+  .ai ul { padding-left: 3.6mm; color: var(--ink-600); font-size: 8.2pt; }
+  .ai li { margin-bottom: .5mm; }
+  .ai .tools { font-size: 8pt; color: var(--ink-500); margin-top: 2.5mm; }
+  .ai .tools b { color: var(--ink-800); font-weight: 600; }
+
+  .foot { position: absolute; bottom: 7mm; right: 12mm; font-size: 7pt; color: var(--ink-400); }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <aside>
+    <div class="photo" role="img" aria-label="Portrait of Daniel Peinhopf"></div>
+
+    <h3>Contact</h3>
+    <ul class="contact">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:contact@danielpeinhopf.com">contact@danielpeinhopf.com</a></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><a href="https://danielpeinhopf.com">danielpeinhopf.com</a></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><a href="https://github.com/sevensolutions">github.com/sevensolutions</a></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Austria</li>
+    </ul>
+
+    <h3>At a glance</h3>
+    <div class="facts">
+      <div><div class="k">Experience</div><div class="v"><span class="yoe">14</span>+ years</div></div>
+      <div><div class="k">Nationality</div><div class="v">Austrian</div></div>
+      <div><div class="k">Favorite stack</div><div class="v">C# / .NET</div></div>
+      <div><div class="k">Freelance</div><div class="v">Not available</div></div>
+    </div>
+
+    <h3>Coding</h3>
+    <div class="bar"><div class="row"><span>C# (.NET)</span><span>100%</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <div class="bar"><div class="row"><span>HTML / CSS / JS / TS</span><span>90%</span></div><div class="track"><div class="fill" style="width:90%"></div></div></div>
+    <div class="bar"><div class="row"><span>Go</span><span>75%</span></div><div class="track"><div class="fill" style="width:75%"></div></div></div>
+    <div class="bar"><div class="row"><span>C / C++</span><span>65%</span></div><div class="track"><div class="fill" style="width:65%"></div></div></div>
+
+    <h3>Frameworks</h3>
+    <div class="bar"><div class="row"><span>BORA</span><span>100%</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <div class="bar"><div class="row"><span>.NET</span><span>100%</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <div class="bar"><div class="row"><span>Vue / Nuxt</span><span>85%</span></div><div class="track"><div class="fill" style="width:85%"></div></div></div>
+    <div class="bar"><div class="row"><span>Entity Framework</span><span>75%</span></div><div class="track"><div class="fill" style="width:75%"></div></div></div>
+    <div class="bar"><div class="row"><span>React</span><span>60%</span></div><div class="track"><div class="fill" style="width:60%"></div></div></div>
+    <div class="bar"><div class="row"><span>React Native</span><span>60%</span></div><div class="track"><div class="fill" style="width:60%"></div></div></div>
+
+    <h3>Languages</h3>
+    <div class="bar"><div class="row"><span>German</span><span>Native</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <div class="bar"><div class="row"><span>English</span><span>Fluent</span></div><div class="track"><div class="fill" style="width:90%"></div></div></div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <h1>Daniel Peinhopf</h1>
+      <div class="role">Software Architect &amp; Full-Stack Developer</div>
+      <div class="roles">DevOps Enthusiast · Tech Allrounder</div>
+      <div class="rule"></div>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Profile</h2>
+    <div class="profile">
+      <p>I'm a software architect, full-stack developer and tech-allrounder from Austria with over <span class="yoe">14</span> years
+        of practical experience. I work on a wide variety of projects, some small and some really big. I'm currently
+        focused on web applications, though I also have deep knowledge of classic Windows desktop applications built
+        on client-server architectures.</p>
+      <p><strong>C# is definitely one of my favorite programming languages</strong>, but I also code in several others.
+        I contribute to multiple open source projects and maintain a few of my own on GitHub. Beyond programming,
+        I really enjoy designing and producing electronic circuits, like my own SmartHome server <i>AutomationS</i>.</p>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>Experience</h2>
+    <div class="timeline">
+      <div class="item current">
+        <div class="top"><span class="title">Product Owner – BORA</span><span class="date">2023 – Present</span></div>
+        <div class="place">Boom Software AG</div>
+        <div class="desc">Responsible for the architecture and design of the BORA framework, and advising projects on architectural decisions.</div>
+      </div>
+      <div class="item">
+        <div class="top"><span class="title">Software Developer (R&amp;D)</span><span class="date">2021 – 2023</span></div>
+        <div class="place">Boom Software AG</div>
+        <div class="desc">Responsible for the architecture and design of the BORA framework, and advising projects on architectural decisions.</div>
+      </div>
+      <div class="item">
+        <div class="top"><span class="title">Technical Lead – Boom Rail Solutions</span><span class="date">2020 – 2021</span></div>
+        <div class="place">Boom Software AG · <a class="link" href="https://rail.boomsoftware.com/">rail.boomsoftware.com</a></div>
+        <div class="desc">Responsible for the technical implementation of the Rail Solutions product line.</div>
+      </div>
+      <div class="item">
+        <div class="top"><span class="title">Software Developer (R&amp;D)</span><span class="date">2015 – 2021</span></div>
+        <div class="place">Boom Software AG</div>
+        <div class="desc">Product development of the Boom Maintenance Manager. A highly customizable maintenance management application.</div>
+      </div>
+      <div class="item">
+        <div class="top"><span class="title">Software Developer (Total Customizing)</span><span class="date">2012 – 2015</span></div>
+        <div class="place">Boom Software AG</div>
+        <div class="desc">Customizing the Boom Maintenance Manager to meet specific customer requirements.</div>
+      </div>
+      <div class="item">
+        <div class="top"><span class="title">Community Service</span><span class="date">2011 – 2012</span></div>
+        <div class="place">Benedictine monastery of St. Lambrecht</div>
+      </div>
+      <div class="item">
+        <div class="top"><span class="title">Internship</span><span class="date">2008 &amp; 2009</span></div>
+        <div class="place">MODER Elektrotechnik</div>
+        <div class="desc">Two four-week internships supporting electrical installations and gaining hands-on experience.</div>
+      </div>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>Education</h2>
+    <div class="timeline">
+      <div class="item">
+        <div class="top"><span class="title">HTBLA Kapfenberg</span><span class="date">2006 – 2011</span></div>
+        <div class="place">Regelungstechnik (Control Engineering)</div>
+        <div class="desc">Successful completion of the Matura after 5 years.</div>
+      </div>
+      <div class="item">
+        <div class="top"><span class="title">Technische Hauptschule Pöls</span><span class="date">2002 – 2006</span></div>
+        <div class="place">Secondary school, technical focus</div>
+      </div>
+    </div>
+  </main>
+  <div class="foot">Daniel Peinhopf · CV · 1 / 2</div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+  <aside>
+    <h3>Knowledge</h3>
+    <div class="tags">
+      <span class="tag">Website / WebApp Hosting</span>
+      <span class="tag">Web Design</span>
+      <span class="tag">DevOps</span>
+      <span class="tag">HashiCorp Nomad, Consul, Terraform</span>
+      <span class="tag">Azure Cloud</span>
+      <span class="tag">MSSQL &amp; PostgreSQL</span>
+      <span class="tag">UX / UI Design</span>
+      <span class="tag">Umbraco CMS</span>
+      <span class="tag">Electronics</span>
+      <span class="tag">KiCad</span>
+      <span class="tag">Buildroot</span>
+      <span class="tag">Linux Kernel Driver Development</span>
+      <span class="tag">Git &amp; TFVC</span>
+      <span class="tag">Photography &amp; Video Editing</span>
+    </div>
+
+    <h3>Open Source</h3>
+    <ul class="contact">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><a href="https://github.com/sevensolutions/traefik-oidc-auth">traefik-oidc-auth</a></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><a href="https://github.com/sevensolutions/nomad-iis">nomad-iis</a></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>Apache APISIX contributor</li>
+    </ul>
+
+    <h3>Testimonial</h3>
+    <p style="font-size:8.1pt; color:var(--ink-600); font-style:italic;">“Thanks to Daniel Peinhopf, our non-profit organization ‘eingefädelt’ has a very attractive and professional website. We are often asked about this.”</p>
+    <p style="font-size:7.6pt; color:var(--ink-500); margin-top:1.5mm;"><b style="color:var(--ink-800);font-weight:600">eingefädelt</b> · Zusammenleben in Vielfalt</p>
+  </aside>
+
+  <main>
+    <h2 style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Selected Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <div class="cat">Open Source</div>
+        <div class="name">Traefik OIDC Authentication Plugin</div>
+        <p>A Traefik plugin for securing upstream services with OpenID Connect, acting as a relying party. Widely used in the Traefik community.</p>
+        <div class="link">github.com/sevensolutions/traefik-oidc-auth</div>
+      </div>
+      <div class="project">
+        <div class="cat">Open Source</div>
+        <div class="name">Nomad IIS Task Driver</div>
+        <p>A task driver for HashiCorp Nomad to run web applications in IIS on Windows. Written in C# / ASP.NET 8 using the Microsoft.Web.Administration API.</p>
+        <div class="link">github.com/sevensolutions/nomad-iis</div>
+      </div>
+      <div class="project">
+        <div class="cat">Electronics · Software</div>
+        <div class="name">AutomationS</div>
+        <p>My own SmartHome solution: a no-code flow designer client (WPF, .NET), a .NET server on a custom Buildroot OS, and self-designed hardware around the Raspberry Pi CM4 with NVMe and CAN. Runs my home and a friend's.</p>
+      </div>
+      <div class="project">
+        <div class="cat">Electronics</div>
+        <div class="name">Pick &amp; Place Machine</div>
+        <p>A self-made pick-and-place machine for mass-assembly of electronic products.</p>
+      </div>
+      <div class="project">
+        <div class="cat">Mobile App</div>
+        <div class="name">Equitable App</div>
+        <p>A timetable mobile app built together with three students of the HAK Lambach, digitalising the riding schedule of the Agrarbildungszentrum Lambach.</p>
+      </div>
+      <div class="project">
+        <div class="cat">Web App</div>
+        <div class="name">Church Planner</div>
+        <p>Collaborative schedule planning across multiple parishes, generating print-ready PDFs for newspapers. Built on Google Firebase Auth and its document store.</p>
+      </div>
+      <div class="project">
+        <div class="cat">Open Source</div>
+        <div class="name">Apache APISIX</div>
+        <p>Contributions to the Apache APISIX API gateway since 2023.</p>
+      </div>
+      <div class="project">
+        <div class="cat">Electronics</div>
+        <div class="name">Digital Audio Mixing Console</div>
+        <p>A flight-cased mixing console with a Soundcraft UI24R, industrial touchscreen, wireless mic receiver and integrated power distribution for parish events.</p>
+      </div>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2"/><path d="M12 19v2"/><path d="M5 12H3"/><path d="M21 12h-2"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>How I use AI</h2>
+    <p style="color:var(--ink-600)">AI is part of my daily work, but as a tool, not a replacement for thinking. I decide what gets built and how it fits together. AI helps me get there faster, and nothing ends up in a commit that I have not read and understood.</p>
+    <div class="ai">
+      <div class="box">
+        <h4>Where it helps</h4>
+        <ul>
+          <li>Boilerplate and repetitive refactorings</li>
+          <li>Finding my way around unfamiliar code and APIs</li>
+          <li>Debugging memory dumps for leaks</li>
+          <li>Implementing a first draft of a feature</li>
+          <li>Finding and fixing bugs</li>
+        </ul>
+      </div>
+      <div class="box hands">
+        <h4>Where I stay hands-on</h4>
+        <ul>
+          <li>Architecture and design decisions</li>
+          <li>Security- and performance-critical code</li>
+          <li>Reviewing everything before it gets merged</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ai tools" style="display:block">Tools: <b>Claude Code</b> · <b>GitHub Copilot</b></div>
+  </main>
+  <div class="foot">Daniel Peinhopf · CV · 2 / 2</div>
+</div>
+
+<script>
+  // Keep "years of experience" current, same as careerStartYear in app/data/portfolio.ts
+  const careerStartYear = 2012
+  document.querySelectorAll(".yoe").forEach(el => { el.textContent = new Date().getFullYear() - careerStartYear })
+</script>
+</body>
+</html>
