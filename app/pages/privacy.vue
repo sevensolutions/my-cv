@@ -14,90 +14,80 @@
         <p>
           In folgender Datenschutzerklärung informieren wir Sie über die wichtigsten Aspekte der Datenverarbeitung im
           Rahmen unserer Webseite. Wir erheben und verarbeiten personenbezogene Daten nur auf Grundlage der gesetzlichen
-          Bestimmungen (Datenschutzgrundverordnung, Telekommunikationsgesetz 2003).
+          Bestimmungen (Datenschutz-Grundverordnung, Datenschutzgesetz, Telekommunikationsgesetz 2021).
         </p>
+
+        <h3>Verantwortlicher</h3>
         <p>
-          Sobald Sie als Benutzer auf unsere Webseite zugreifen oder diese besuchen wird Ihre IP-Adresse, sowie Beginn und
-          Ende der Sitzung erfasst. Dies ist technisch bedingt und stellt somit ein berechtigtes Interesse iSv Art 6 Abs 1
-          lit f DSGVO.
+          Ing. Daniel Peinhopf<br />
+          8761 Pöls-Oberkurzheim, Steiermark, Österreich<br />
+          <strong>Email:</strong> <a href="mailto:contact@danielpeinhopf.com">contact@danielpeinhopf.com</a>
         </p>
 
         <h3>Kontakt mit uns</h3>
         <p>
-          Wenn Sie uns, entweder über unser Kontaktformular auf unserer Webseite, oder per Email kontaktieren, dann werden
-          die von Ihnen an uns übermittelten Daten zwecks Bearbeitung Ihrer Anfrage oder für den Fall von weiteren
-          Anschlussfragen für sechs Monate bei uns gespeichert. Es erfolgt, ohne Ihre Einwilligung, keine Weitergabe Ihrer
-          übermittelten Daten.
+          Wenn Sie uns per Email kontaktieren, werden die von Ihnen übermittelten Daten (insbesondere Ihre Email-Adresse,
+          Ihr Name und der Inhalt Ihrer Nachricht) zwecks Bearbeitung Ihrer Anfrage und für den Fall von
+          Anschlussfragen für sechs Monate bei uns gespeichert. Rechtsgrundlage ist unser berechtigtes Interesse an der
+          Beantwortung Ihrer Anfrage (Art. 6 Abs. 1 lit. f DSGVO) bzw. die Durchführung vorvertraglicher Maßnahmen
+          (Art. 6 Abs. 1 lit. b DSGVO). Es erfolgt, ohne Ihre Einwilligung, keine Weitergabe Ihrer übermittelten Daten.
         </p>
 
-        <h3>Cookies</h3>
+        <h3>Cookies und lokale Speicherung</h3>
         <p>
-          Unsere Website verwendet so genannte Cookies. Dabei handelt es sich um kleine Textdateien, die mit Hilfe des
-          Browsers auf Ihrem Endgerät abgelegt werden. Sie richten keinen Schaden an. Wir nutzen Cookies dazu, unser
-          Angebot nutzerfreundlich zu gestalten. Einige Cookies bleiben auf Ihrem Endgerät gespeichert, bis Sie diese
-          löschen. Sie ermöglichen es uns, Ihren Browser beim nächsten Besuch wiederzuerkennen. Wenn Sie dies nicht
-          wünschen, so können Sie Ihren Browser so einrichten, dass er Sie über das Setzen von Cookies informiert und Sie
-          dies nur im Einzelfall erlauben. Bei der Deaktivierung von Cookies kann die Funktionalität unserer Website
-          eingeschränkt sein.
+          Unsere Webseite setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Lediglich Ihre
+          Auswahl des Farbschemas (hell/dunkel) wird im lokalen Speicher (Local Storage) Ihres Browsers abgelegt, damit
+          diese bei Ihrem nächsten Besuch erhalten bleibt. Diese Information verlässt Ihr Endgerät nicht und ist für die
+          von Ihnen gewünschte Funktion unbedingt erforderlich (§ 165 Abs. 3 TKG 2021). Sie können diese Daten jederzeit
+          über die Einstellungen Ihres Browsers löschen.
         </p>
 
-        <h3>Google Fonts</h3>
+        <h3>Schriftarten</h3>
         <p>
-          Unsere Website verwendet Schriftarten von „Google Fonts". Der Dienstanbieter dieser Funktion ist
-          <i>Google Ireland Limited Gordon House, Barrow Street Dublin 4. Ireland</i>, erreichbar unter Tel: +353 1 543
-          1000.
+          Die auf dieser Webseite verwendeten Schriftarten werden lokal von unserem eigenen Server ausgeliefert. Es
+          findet dabei keine Verbindung zu Servern Dritter (z.B. Google) statt.
         </p>
-        <p>
-          Beim Aufrufen dieser Webseite lädt Ihr Browser Schriftarten und speichert diese in den Cache. Da Sie, als
-          Besucher der Webseite, Daten des Dienstanbieters empfangen kann Google unter Umständen Cookies auf Ihrem Rechner
-          setzen oder analysieren.
-        </p>
-        <p>
-          Die Nutzung von „Google Fonts" dient der Optimierung unserer Dienstleistung und der einheitlichen Darstellung
-          von Inhalten. Dies stellt ein berechtigtes Interesse im Sinne von Art. 6 Abs. 1 lit. f DSGVO dar.
-        </p>
-        <p>Weitere Informationen zu Google Fonts erhalten Sie unter folgendem Link:</p>
-        <ul>
-          <li><a href="https://developers.google.com/fonts/faq" target="_blank" rel="noopener noreferrer">developers.google.com/fonts/faq</a></li>
-        </ul>
-        <p>Weitere Informationen über den Umgang mit Nutzerdaten von Google können Sie der Datenschutzerklärung entnehmen:</p>
-        <ul>
-          <li><a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></li>
-        </ul>
 
-        <h3>Server-Log Files</h3>
+        <h3>Hosting und Server-Log Files</h3>
         <p>
-          Diese Webseite und der damit verbundene Provider erhebt im Zuge der Webseitennutzung automatisch Informationen
-          im Rahmen sogenannter „Server-Log Files". Dies betrifft insbesondere:
+          Die Webseite wird über <i>Cloudflare Pages</i> der Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107,
+          USA (<a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer">cloudflare.com</a>)
+          bereitgestellt. Cloudflare ist für uns als Auftragsverarbeiter tätig.
+        </p>
+        <p>
+          Beim Aufruf der Webseite werden technisch bedingt automatisch Informationen verarbeitet, die Ihr Browser
+          übermittelt („Server-Log Files"). Dies betrifft insbesondere:
         </p>
         <ul>
-          <li>IP-Adresse oder Hostname</li>
-          <li>den verwendeten Browser</li>
-          <li>Aufenthaltsdauer auf der Webseite sowie Datum und Uhrzeit</li>
-          <li>aufgerufene Seiten der Webseite</li>
-          <li>Spracheinstellungen und Betriebssystem</li>
-          <li>„Leaving-Page" (auf welcher URL hat der Benutzer die Webseite verlassen)</li>
-          <li>ISP (Internet Service Provider)</li>
+          <li>IP-Adresse</li>
+          <li>Datum und Uhrzeit des Zugriffs</li>
+          <li>aufgerufene Seiten bzw. Dateien</li>
+          <li>Referrer-URL (die zuvor besuchte Seite)</li>
+          <li>verwendeter Browser und Betriebssystem</li>
         </ul>
         <p>
-          Diese erhobenen Informationen werden nicht personenbezogen verarbeitet oder mit personenbezogenen Daten in
-          Verbindung gebracht.
+          Die Verarbeitung erfolgt, um die Webseite auszuliefern sowie deren Sicherheit und Stabilität zu gewährleisten
+          (z.B. Abwehr von Angriffen). Dies stellt ein berechtigtes Interesse im Sinne von Art. 6 Abs. 1 lit. f DSGVO dar.
+          Wir selbst werten diese Daten nicht aus und führen sie nicht mit anderen Daten zusammen. Der
+          Webseitenbetreiber behält es sich jedoch vor, im Falle von Bekanntwerden rechtswidriger Tätigkeiten diese Daten
+          zu überprüfen.
         </p>
         <p>
-          Der Webseitenbetreiber behält es sich vor, im Falle von Bekanntwerden rechtswidriger Tätigkeiten, diese Daten
-          auszuwerten oder zu überprüfen.
-        </p>
-
-        <h3>Server-Standort</h3>
-        <p>
-          Die Website wird auf Servern der Firma <i>Cloudflare</i>
-          (<a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer">cloudflare.com</a>), durch die
-          Nutzung von <i>Cloudflare Pages</i> betrieben. Die Datenschutzerklärung von Cloudflare finden Sie unter
+          Dabei kann eine Übermittlung von Daten in die USA erfolgen. Cloudflare ist unter dem EU-US Data Privacy
+          Framework zertifiziert, wodurch ein angemessenes Datenschutzniveau gewährleistet ist (Art. 45 DSGVO). Die
+          Datenschutzerklärung von Cloudflare finden Sie unter
           <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener noreferrer">cloudflare.com/de-de/privacypolicy</a>.
         </p>
 
+        <h3>Externe Links</h3>
+        <p>
+          Unsere Webseite enthält Links zu externen Webseiten (z.B. GitHub oder soziale Netzwerke). Erst wenn Sie einen
+          solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen. Für die Datenverarbeitung auf diesen
+          Seiten ist ausschließlich der jeweilige Anbieter verantwortlich.
+        </p>
+
         <h3>Ihre Rechte als Betroffener</h3>
-        <p>Sie als Betroffener haben bezüglich Ihrer Daten, welche bei uns gespeichert sind grundsätzlich ein Recht auf:</p>
+        <p>Sie als Betroffener haben bezüglich Ihrer Daten, welche bei uns gespeichert sind, grundsätzlich ein Recht auf:</p>
         <ul>
           <li>Auskunft</li>
           <li>Löschung der Daten</li>
@@ -108,15 +98,14 @@
         </ul>
         <p>
           Wenn Sie vermuten, dass im Zuge der Verarbeitung Ihrer Daten Verstöße gegen das Datenschutzrecht passiert sind,
-          so haben Sie die Möglichkeit sich bei uns
-          (<a href="mailto:contact@danielpeinhopf.com">contact@danielpeinhopf.com</a>) oder der Datenschutzbehörde zu
-          beschweren.
+          so haben Sie die Möglichkeit, sich bei uns
+          (<a href="mailto:contact@danielpeinhopf.com">contact@danielpeinhopf.com</a>) oder bei der österreichischen
+          Datenschutzbehörde zu beschweren:
         </p>
-
-        <h3>Sie erreichen uns unter folgenden Kontaktdaten:</h3>
         <p>
-          <strong>Webseitenbetreiber:</strong> Daniel Peinhopf<br />
-          <strong>Email:</strong> <a href="mailto:contact@danielpeinhopf.com">contact@danielpeinhopf.com</a>
+          Österreichische Datenschutzbehörde<br />
+          Barichgasse 40-42, 1030 Wien<br />
+          <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer">www.dsb.gv.at</a>
         </p>
 
         <p class="text-xs">
