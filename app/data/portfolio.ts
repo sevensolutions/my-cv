@@ -37,7 +37,7 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
-    date: '2023 - Present',
+    date: '2023 - 2026',
     title: 'Product Owner - BORA',
     place: 'Boom Software AG',
     description: 'Responsible for the architecture and design of the BORA framework, and advising projects on architectural decisions.',
