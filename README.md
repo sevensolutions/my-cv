@@ -52,3 +52,13 @@ bun run pages:deploy
 - `public` — static assets (favicons, images)
 
 To update the CV content, edit `app/data/portfolio.ts`.
+
+## PDF CV
+
+The downloadable CV (`public/Daniel-Peinhopf-CV.pdf`) is generated from the same data in `app/data/portfolio.ts`, so after changing content run:
+
+```bash
+bun run make-pdf
+```
+
+This renders `cv/build.ts` (layout styles in `cv/cv.css`) and prints it with headless Chrome (set `CHROME=/path/to/chrome` if it isn't found). Content that only appears on the PDF (profile text, which projects to show and their short `cvSummary`) lives in the `cv` export of the data file; use `hideOnCv` to leave a timeline entry out. `bun cv/build.ts --html` only writes `cv/cv.generated.html`, handy for tweaking the layout in a browser.

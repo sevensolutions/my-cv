@@ -1,0 +1,252 @@
+#!/usr/bin/env bun
+// Renders the PDF CV from app/data/portfolio.ts.
+//
+//   bun run make-pdf            -> public/Daniel-Peinhopf-CV.pdf
+//   bun run make-pdf --html     -> only write cv/cv.generated.html (for tweaking the layout in a browser)
+//
+// Override the browser with CHROME=/path/to/chrome if needed.
+import { existsSync, rmSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import {
+  aiUsage,
+  categoryLabels,
+  codingSkills,
+  contactEmail,
+  cv,
+  cvPdfPath,
+  education,
+  experience,
+  facts,
+  frameworkSkills,
+  getYearsOfExperience,
+  knowledge,
+  languageSkills,
+  projects,
+  roles,
+  socials,
+  testimonials,
+  website,
+  type ExperienceItem,
+} from '../app/data/portfolio'
+
+const cvDir = import.meta.dir
+const rootDir = resolve(cvDir, '..')
+// Lives next to cv.css so the relative font/photo URLs resolve.
+const htmlPath = join(cvDir, 'cv.generated.html')
+const pdfPath = join(rootDir, 'public', cvPdfPath)
+
+// ---------- helpers ----------
+
+const esc = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+/** Nicer typography for "2012 - 2015" / "Product Owner - BORA". */
+const dash = (s: string) => s.replace(/ - /g, ' – ')
+
+const hostPath = (href: string) => href.replace(/^https?:\/\//, '').replace(/\/$/, '')
+
+const years = getYearsOfExperience()
+
+// Lucide icons (inline, so the PDF needs no network).
+const icon = (body: string) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`
+const icons = {
+  mail: icon('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
+  globe: icon('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'),
+  github: icon('<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>'),
+  pin: icon('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>'),
+  branch: icon('<path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>'),
+  user: icon('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'),
+  briefcase: icon('<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>'),
+  cap: icon('<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'),
+  grid: icon('<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>'),
+  chip: icon('<path d="M12 3v2"/><path d="M12 19v2"/><path d="M5 12H3"/><path d="M21 12h-2"/><rect x="7" y="7" width="10" height="10" rx="2"/>'),
+}
+
+// ---------- sections ----------
+
+const bar = (name: string, value: number, label = `${value}%`) => `
+    <div class="bar"><div class="row"><span>${esc(name)}</span><span>${esc(label)}</span></div><div class="track"><div class="fill" style="width:${value}%"></div></div></div>`
+
+const fact = (label: string, value: string) =>
+  `<div><div class="k">${esc(label)}</div><div class="v">${esc(value)}</div></div>`
+
+const factValue = (label: string) => facts.find(f => f.label === label)?.value ?? ''
+
+const github = socials.find(s => s.icon === 'github')!
+
+const timeline = (items: ExperienceItem[], markCurrent: boolean) => `
+    <div class="timeline">${items.filter(i => !i.hideOnCv).map((item, i) => `
+      <div class="item${markCurrent && i === 0 ? ' current' : ''}">
+        <div class="top"><span class="title">${esc(dash(item.title))}</span><span class="date">${esc(dash(item.date))}</span></div>
+        <div class="place">${esc(item.place)}${item.link ? ` · <a class="link" href="${esc(item.link.href)}">${esc(item.link.label)}</a>` : ''}</div>${item.description ? `
+        <div class="desc">${esc(item.description)}</div>` : ''}
+      </div>`).join('')}
+    </div>`
+
+const cvProjects = cv.projects.map((slug) => {
+  const p = projects.find(p => p.slug === slug)
+  if (!p) throw new Error(`cv.projects: unknown project slug "${slug}"`)
+  return p
+})
+
+const openSource = cvProjects.filter(p => p.category === 'openSource')
+
+const testimonial = testimonials[0]
+
+const h2 = (svg: string, title: string, cls = '') =>
+  `<h2${cls ? ` class="${cls}"` : ''}>${svg}${esc(title)}</h2>`
+
+const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daniel Peinhopf – CV</title>
+<!-- Generated by cv/build.ts from app/data/portfolio.ts. Do not edit. -->
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <aside>
+    <div class="photo" role="img" aria-label="Portrait of Daniel Peinhopf"></div>
+
+    <h3>Contact</h3>
+    <ul class="contact">
+      <li>${icons.mail}<a href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a></li>
+      <li>${icons.globe}<a href="${esc(website)}">${esc(hostPath(website))}</a></li>
+      <li>${icons.github}<a href="${esc(github.href)}">${esc(hostPath(github.href))}</a></li>
+      <li>${icons.pin}${esc(factValue('Based in'))}</li>
+    </ul>
+
+    <h3>At a glance</h3>
+    <div class="facts">
+      ${fact('Experience', `${years}+ years`)}
+      ${fact('Nationality', factValue('Nationality'))}
+      ${fact('Favorite stack', cv.favoriteStack)}
+      ${fact('Freelance', factValue('Freelance'))}
+    </div>
+
+    <h3>Coding</h3>${codingSkills.map(s => bar(s.name, s.value)).join('')}
+
+    <h3>Frameworks</h3>${frameworkSkills.map(s => bar(s.name, s.value)).join('')}
+
+    <h3>Languages</h3>${languageSkills.map(s => bar(s.cvName ?? s.name, s.value, s.level)).join('')}
+  </aside>
+
+  <main>
+    <div class="head">
+      <h1>Daniel Peinhopf</h1>
+      <div class="role">${esc(roles.slice(0, 2).join(' & '))}</div>
+      <div class="roles">${esc(roles.slice(2).join(' · '))}</div>
+      <div class="rule"></div>
+    </div>
+
+    ${h2(icons.user, 'Profile')}
+    <div class="profile">${cv.profile.map(p => `
+      <p>${p.replace('{years}', String(years))}</p>`).join('')}
+    </div>
+
+    ${h2(icons.briefcase, 'Experience')}${timeline(experience, true)}
+
+    ${h2(icons.cap, 'Education')}${timeline(education, false)}
+  </main>
+  <div class="foot">Daniel Peinhopf · CV · 1 / 2</div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+  <aside>
+    <h3>Knowledge</h3>
+    <div class="tags">${knowledge.map(k => `
+      <span class="tag">${esc(k)}</span>`).join('')}
+    </div>
+
+    <h3>Open Source</h3>
+    <ul class="contact">${openSource.map(p => p.link?.href.includes('github.com')
+      ? `
+      <li>${icons.github}<a href="${esc(p.link.href)}">${esc(p.link.href.split('/').pop()!)}</a></li>`
+      : `
+      <li>${icons.branch}${esc(p.title)}</li>`).join('')}
+    </ul>
+${testimonial ? `
+    <h3>Testimonial</h3>
+    <p class="quote">“${esc(testimonial.quote)}”</p>
+    <p class="quote-by"><b>${esc(testimonial.name)}</b> · ${esc(testimonial.company)}</p>` : ''}
+  </aside>
+
+  <main>
+    ${h2(icons.grid, 'Selected Projects', 'first')}
+    <div class="projects">${cvProjects.map(p => `
+      <div class="project">
+        <div class="cat">${esc(categoryLabels[p.category])}</div>
+        <div class="name">${esc(p.title)}</div>
+        <p>${esc(p.cvSummary ?? p.description[0] ?? '')}</p>${p.link ? `
+        <div class="link">${esc(hostPath(p.link.href))}</div>` : ''}
+      </div>`).join('')}
+    </div>
+
+    ${h2(icons.chip, 'How I use AI')}
+    <p class="ai-intro">${esc(aiUsage.intro)}</p>
+    <div class="ai">
+      <div class="box">
+        <h4>Where it helps</h4>
+        <ul>${aiUsage.goodFit.map(i => `
+          <li>${esc(i)}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="box hands">
+        <h4>Where I stay hands-on</h4>
+        <ul>${aiUsage.handsOn.map(i => `
+          <li>${esc(i)}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+    <div class="ai tools" style="display:block">Tools: ${aiUsage.tools.map(t => `<b>${esc(t.name)}</b>`).join(' · ')}</div>
+  </main>
+  <div class="foot">Daniel Peinhopf · CV · 2 / 2</div>
+</div>
+</body>
+</html>
+`
+
+await Bun.write(htmlPath, html)
+console.log(`HTML written to ${htmlPath}`)
+
+if (process.argv.includes('--html')) process.exit(0)
+
+// ---------- print with headless Chrome ----------
+
+const candidates = [
+  process.env.CHROME,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  Bun.which('google-chrome'),
+  Bun.which('google-chrome-stable'),
+  Bun.which('chromium'),
+  Bun.which('chromium-browser'),
+]
+const chrome = candidates.find((c): c is string => !!c && existsSync(c))
+if (!chrome) {
+  console.error('Chrome not found; set CHROME=/path/to/chrome')
+  process.exit(1)
+}
+
+rmSync(pdfPath, { force: true })
+const proc = Bun.spawnSync([
+  chrome,
+  '--headless=new',
+  '--disable-gpu',
+  '--allow-file-access-from-files',
+  '--no-pdf-header-footer',
+  `--print-to-pdf=${pdfPath}`,
+  `file://${htmlPath}`,
+], { stdout: 'ignore', stderr: 'pipe' })
+
+if (proc.exitCode !== 0 || !existsSync(pdfPath)) {
+  console.error(proc.stderr.toString())
+  console.error('Printing the PDF failed')
+  process.exit(1)
+}
+console.log(`CV written to ${pdfPath}`)

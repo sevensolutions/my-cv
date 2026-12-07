@@ -24,3 +24,6 @@ logs
 !.env.example
 
 .wrangler/
+
+# Intermediate output of cv/build.ts
+cv/cv.generated.html

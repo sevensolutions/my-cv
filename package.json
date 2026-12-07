@@ -6,7 +6,7 @@
     "dev": "nuxt dev",
     "build": "nuxt generate",
     "preview": "nuxt preview",
-    "make-pdf": "sh cv/build.sh",
+    "make-pdf": "bun cv/build.ts",
     "postinstall": "nuxt prepare",
     "pages:dev": "wrangler pages dev --compatibility-date=2024-01-29 --proxy 3000 -- bun run dev",
     "pages:deploy": "bun run build && wrangler pages deploy ./dist"

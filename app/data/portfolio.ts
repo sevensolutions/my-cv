@@ -5,6 +5,12 @@ export const roles = [
   'Tech Allrounder',
 ]
 
+export const contactEmail = 'contact@danielpeinhopf.com'
+export const website = 'https://danielpeinhopf.com'
+
+/** Public path of the generated PDF CV (written by `bun run make-pdf`). */
+export const cvPdfPath = '/Daniel-Peinhopf-CV.pdf'
+
 export const socials = [
   { name: 'GitHub', href: 'https://github.com/sevensolutions', icon: 'github' },
   { name: 'Instagram', href: 'https://www.instagram.com/__daeny__/', icon: 'instagram' },
@@ -33,6 +39,8 @@ export interface ExperienceItem {
   place: string
   description?: string
   link?: { href: string; label: string }
+  /** Leave this entry out of the PDF CV. */
+  hideOnCv?: boolean
 }
 
 export const experience: ExperienceItem[] = [
@@ -96,6 +104,7 @@ export const education: ExperienceItem[] = [
     date: '1998 - 2002',
     title: 'Volksschule Pöls',
     place: 'Elementary school',
+    hideOnCv: true,
   },
 ]
 
@@ -107,8 +116,8 @@ export const codingSkills = [
 ]
 
 export const languageSkills = [
-  { name: 'German (native)', value: 100 },
-  { name: 'English', value: 90 },
+  { name: 'German (native)', value: 100, cvName: 'German', level: 'Native' },
+  { name: 'English', value: 90, level: 'Fluent' },
 ]
 
 export const frameworkSkills = [
@@ -195,11 +204,14 @@ export interface Project {
   images?: GalleryImage[]
   description: string[]
   link?: { href: string; label: string }
+  /** One- or two-sentence summary used on the PDF CV. Falls back to the first description paragraph. */
+  cvSummary?: string
 }
 
 export const projects: Project[] = [
   {
     slug: 'automations',
+    cvSummary: 'My own SmartHome solution: a no-code flow designer client (WPF, .NET), a .NET server on a custom Buildroot OS, and self-designed hardware around the Raspberry Pi CM4 with NVMe and CAN. Runs my home and a friend\'s.',
     title: 'AutomationS',
     category: 'electronics',
     image: '/images/works/AutomationS.jpg',
@@ -213,6 +225,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'equitable-app',
+    cvSummary: 'A timetable mobile app built together with three students of the HAK Lambach, digitalising the riding schedule of the Agrarbildungszentrum Lambach.',
     title: 'Equitable App',
     category: 'mobileApp',
     image: '/images/works/Equitable1.jpg',
@@ -229,6 +242,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nomad-iis',
+    cvSummary: 'A task driver for HashiCorp Nomad to run web applications in IIS on Windows. Written in C# / ASP.NET 8 using the Microsoft.Web.Administration API.',
     title: 'Nomad IIS Task Driver',
     category: 'openSource',
     image: 'https://github.com/sevensolutions/nomad-iis/raw/main/artwork/logo.svg',
@@ -251,6 +265,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'church-planner',
+    cvSummary: 'Collaborative schedule planning across multiple parishes, generating print-ready PDFs for newspapers. Built on Google Firebase Auth and its document store.',
     title: 'Church Planner',
     category: 'webApp',
     image: '/images/works/ChurchPlanner.png',
@@ -262,6 +277,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'apache-apisix',
+    cvSummary: 'Contributions to the Apache APISIX API gateway since 2023.',
     title: 'Contributions to Apache APISIX',
     category: 'openSource',
     image: '/images/works/ApacheApisix.jpg',
@@ -272,6 +288,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'pick-and-place',
+    cvSummary: 'A self-made pick-and-place machine for mass-assembly of electronic products.',
     title: 'Pick & Place Machine',
     category: 'electronics',
     image: '/images/works/PickAndPlace.jpg',
@@ -281,6 +298,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'traefik-oidc-auth',
+    cvSummary: 'A Traefik plugin for securing upstream services with OpenID Connect, acting as a relying party. Widely used in the Traefik community.',
     title: 'Traefik OIDC Authentication Plugin',
     category: 'openSource',
     image: 'https://raw.githubusercontent.com/sevensolutions/traefik-oidc-auth/refs/heads/main/.assets/icon.png',
@@ -293,6 +311,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'audio-mixing-console',
+    cvSummary: 'A flight-cased mixing console with a Soundcraft UI24R, industrial touchscreen, wireless mic receiver and integrated power distribution for parish events.',
     title: 'Digital Audio Mixing Console',
     category: 'electronics',
     image: '/images/works/SoundcraftMixer.jpg',
@@ -310,3 +329,27 @@ export const testimonials = [
     company: 'Zusammenleben in Vielfalt',
   },
 ]
+
+/**
+ * Content that only appears on the PDF CV (`bun run make-pdf`). Everything
+ * else on the CV (experience, skills, projects, ...) comes from the exports above.
+ */
+export const cv = {
+  favoriteStack: 'C# / .NET',
+  /** Profile paragraphs. Simple inline HTML (<strong>, <i>) is allowed. `{years}` is replaced with the years of experience. */
+  profile: [
+    'I\'m a software architect, full-stack developer and tech-allrounder from Austria with over {years} years of practical experience. I work on a wide variety of projects, some small and some really big. I\'m currently focused on web applications, though I also have deep knowledge of classic Windows desktop applications built on client-server architectures.',
+    '<strong>C# is definitely one of my favorite programming languages</strong>, but I also code in several others. I contribute to multiple open source projects and maintain a few of my own on GitHub. Beyond programming, I really enjoy designing and producing electronic circuits, like my own SmartHome server <i>AutomationS</i>.',
+  ],
+  /** Projects shown on the CV, in this order (by slug). */
+  projects: [
+    'traefik-oidc-auth',
+    'nomad-iis',
+    'automations',
+    'pick-and-place',
+    'equitable-app',
+    'church-planner',
+    'apache-apisix',
+    'audio-mixing-console',
+  ],
+}

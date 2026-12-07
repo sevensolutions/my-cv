@@ -19,11 +19,11 @@
 
         <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a
-            href="mailto:contact@danielpeinhopf.com"
+            :href="`mailto:${contactEmail}`"
             class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink-900 shadow-lg transition-all hover:-translate-y-0.5 hover:bg-accent-200"
           >
             <Icon name="lucide:mail" class="size-4" />
-            contact@danielpeinhopf.com
+            {{ contactEmail }}
           </a>
         </div>
 
@@ -47,5 +47,5 @@
 </template>
 
 <script setup lang="ts">
-import { socials } from '~/data/portfolio'
+import { contactEmail, socials } from '~/data/portfolio'
 </script>

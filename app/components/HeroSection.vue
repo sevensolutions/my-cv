@@ -42,6 +42,14 @@
           >
             Contact me
           </a>
+          <a
+            :href="cvPdfPath"
+            download
+            class="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-ink-600 transition-all hover:-translate-y-0.5 hover:text-accent-700 dark:text-ink-300 dark:hover:text-accent-300"
+          >
+            <Icon name="lucide:download" class="size-4" />
+            Download CV (PDF)
+          </a>
         </div>
 
         <div class="mt-10">
@@ -93,7 +101,7 @@
 </template>
 
 <script setup lang="ts">
-import { getYearsOfExperience, roles } from '~/data/portfolio'
+import { cvPdfPath, getYearsOfExperience, roles } from '~/data/portfolio'
 
 const { text } = useTypewriter(roles)
 
