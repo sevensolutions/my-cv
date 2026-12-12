@@ -245,7 +245,7 @@ export const projects: Project[] = [
     cvSummary: 'A task driver for HashiCorp Nomad to run web applications in IIS on Windows. Written in C# / ASP.NET 8 using the Microsoft.Web.Administration API.',
     title: 'Nomad IIS Task Driver',
     category: 'openSource',
-    image: 'https://github.com/sevensolutions/nomad-iis/raw/main/artwork/logo.svg',
+    image: '/images/works/nomad-iis.svg',
     imageFit: 'contain',
     description: [
       'Nomad IIS is a task driver for HashiCorp Nomad to run web applications in IIS on Windows machines. Unlike most other Nomad task drivers, this one is written in C# using ASP.NET 8. It uses the Microsoft.Web.Administration API to communicate with IIS.',
@@ -301,7 +301,7 @@ export const projects: Project[] = [
     cvSummary: 'A Traefik plugin for securing upstream services with OpenID Connect, acting as a relying party. Widely used in the Traefik community.',
     title: 'Traefik OIDC Authentication Plugin',
     category: 'openSource',
-    image: 'https://raw.githubusercontent.com/sevensolutions/traefik-oidc-auth/refs/heads/main/.assets/icon.png',
+    image: '/images/works/traefik-oidc-auth.png',
     imageFit: 'contain',
     description: [
       'A Traefik plugin for securing the upstream service with OpenID Connect, acting as a relying party.',
